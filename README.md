@@ -1,6 +1,12 @@
 # Schedule I offline iOS export
 
-Unity 2022.3.62f2 completed the ARM64 IL2CPP Xcode export on Linux. This is a private project for a Mac. Xcode compilation, signing, iPhone launch and sustained gameplay have not been tested. No IPA was built.
+Unity 2022.3.62f2 exported the ARM64 IL2CPP project on Linux. Xcode 16.4 compiled and linked the Release device build on macOS. The first packaging attempt used the wrong argument order for lipo. After correction, GitHub Actions verified the ARM64 app and Unity framework, the three scene files and ZIP integrity. The unsigned IPA is 761,824,205 bytes. The [release SHA-256](ci/ipa.sha256) matches the checksum from the build. Apple signing and provisioning are required before installation.
+
+All 102 files under `Data/` in the packaged app matched the Xcode export by SHA-256, including 73 files in `Data/Raw/`. The app targets iOS 16.0 or later and uses the bundle identifier `com.monoaudit.privateworld`.
+
+## Delivery
+
+The IPA is stored in a private GitHub release. The first Drive job verified the downloaded IPA, then Google rejected file creation with HTTP 403 `ACCESS_TOKEN_SCOPE_INSUFFICIENT`. To retry, authorize file creation for the intended account, update the refresh token in Actions secrets, and follow the [delivery instructions](https://github.com/SquirtleDev/schedule-1-iOS/blob/codex/schedule-i-mono-audit/Tools/MonoAudit/LinuxPreview/ci/README.md).
 
 ## What ran in the Linux editor
 
@@ -28,11 +34,11 @@ These checks cannot establish that every binary asset, DLL file ID, animation, o
 
 The medium rack uses the original metal and wood material slots and tints. The URP conversion reconnects 196 diffuse maps. Fourteen Image curve bindings were repaired across six animations. The LED pattern comes from the original mesh. The camera uses the supplied global bloom and color overrides. The added window-beam geometry and procedural emitter are gone. The mobile pass uses the recovered main-light scattering equation with camera depth and shadows. It does not reproduce the original bilateral filter or local volume blending. The room still looks darker than the supplied reference. The captures use live game time and distinct viewpoints.
 
-## Remaining checks before an IPA
+## Remaining checks for device testing
 
 - The final export logged 65 shader warnings. Unity flagged 36 original shaders as unsupported on the export GPU, 28 compute sorting warnings concerned older GPU memory limits, and one warning concerned vector truncation in the URP deferred shader. The mobile fog pass compiled four Metal programs without warnings. Test fog, outlines, transparency, shadows, tutorial videos and particle effects on a device.
 - Nonfatal runtime diagnostics remain for duplicate manager or NPC registration, invalid cross-region NPC links, parking, audio source availability, UI selection, camera startup and offline services. The archived IDs were preserved. The NPC link warnings warrant checking later relationship and recruitment quests.
-- The Linux test did not complete the entire campaign or exercise real iPhone controls. Native linking, document picker, keyboard, memory, frame rate, backgrounding and save recovery require a Mac and physical device. Online play was outside this test.
+- The Linux test did not complete the entire campaign or exercise real iPhone controls. Document picker, keyboard, memory, frame rate, backgrounding and save recovery require testing on a physical device. Online play was outside this test.
 
 ## Original shaders flagged by Unity during export
 
