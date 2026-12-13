@@ -1,3 +1,7 @@
+[Build 5 device notes and test coverage](DEVICE_TESTS.md) · [Unity export](https://github.com/heyskylo/schedule-1-ios-build/releases/tag/offline-v2)
+
+## Previous release (build 4)
+
 # Schedule I offline iOS export
 
 Unity 2022.3.62f2 exported the ARM64 IL2CPP project on Linux. Xcode 16.4 compiled and linked the Release device build on macOS. The first packaging attempt used the wrong argument order for lipo. After correction, GitHub Actions verified the ARM64 app and Unity framework, the three scene files and ZIP integrity. The unsigned IPA is 761,824,205 bytes. The [release SHA-256](ci/ipa.sha256) matches the checksum from the build. Apple signing and provisioning are required before installation.
