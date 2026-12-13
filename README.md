@@ -1,10 +1,16 @@
-# Schedule I for iOS — build 5
+# Schedule I for iOS — build 6
 
-[Download unsigned IPA](https://github.com/heyskylo/schedule-1-ios-build/releases/download/ipa-49062522038-1/Schedule-Offline-unsigned.ipa) · [SHA-256](ci/ipa.sha256)
+[Download the unsigned IPA](https://github.com/heyskylo/schedule-1-ios-build/releases/download/ipa-49099272177-1/Schedule-Offline-unsigned.ipa) · [SHA-256](ci/ipa.sha256) · [Xcode export](https://github.com/heyskylo/schedule-1-ios-build/releases/tag/offline-v3)
 
-Requires Apple signing and provisioning. The app builds for ARM64 and the game data matches the Unity export. A physical iPhone playthrough is pending.
+Requires an ARM64 iPhone running iOS 16 or later and Apple signing. The IPA is 1,719,486,749 bytes. All 102 Unity data files matched the verified export.
 
-[Build 5 device notes and test coverage](DEVICE_TESTS.md) · [Unity export](https://github.com/heyskylo/schedule-1-ios-build/releases/tag/offline-v2)
+[Controls, changes and test coverage](DEVICE_TESTS.md) · [Mac build](https://github.com/heyskylo/schedule-1-ios-build/actions/runs/49099272177)
+
+Linux tests covered the RV rack, hotbar, saves, the intro, character creation and movement. Nelson’s morning conversation binding resolved. Full tutorial progression and device testing remain open. The lighting fallback removes unsupported beam geometry. The export has 63 other shader warnings.
+
+## Previous release (build 5)
+
+[Build 5 IPA](https://github.com/heyskylo/schedule-1-ios-build/releases/tag/ipa-49062522038-1) · [Build 5 export](https://github.com/heyskylo/schedule-1-ios-build/releases/tag/offline-v2)
 
 ## Previous release (build 4)
 
