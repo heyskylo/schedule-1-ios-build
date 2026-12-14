@@ -1,12 +1,16 @@
-# Schedule I for iOS — build 6
+# Schedule I for iOS — build 7
 
-[Download the unsigned IPA](https://github.com/heyskylo/schedule-1-ios-build/releases/download/ipa-49099272177-1/Schedule-Offline-unsigned.ipa) · [SHA-256](ci/ipa.sha256) · [Xcode export](https://github.com/heyskylo/schedule-1-ios-build/releases/tag/offline-v3)
+[Download the unsigned IPA](https://github.com/heyskylo/schedule-1-ios-build/releases/download/ipa-49193821921-1/Schedule-Offline-unsigned.ipa) · [SHA-256](ci/ipa.sha256) · [Xcode export](https://github.com/heyskylo/schedule-1-ios-build/releases/tag/offline-v4)
 
-Requires an ARM64 iPhone running iOS 16 or later and Apple signing. The IPA is 1,719,486,749 bytes. All 102 Unity data files matched the verified export.
+Requires an ARM64 iPhone running iOS 16 or later and Apple signing. The IPA is 1,720,298,077 bytes. All 102 Unity data files matched the verified export.
 
-[Controls, changes and test coverage](DEVICE_TESTS.md) · [Mac build](https://github.com/heyskylo/schedule-1-ios-build/actions/runs/49099272177)
+[Controls, changes and test coverage](DEVICE_TESTS.md) · [Mac build](https://github.com/heyskylo/schedule-1-ios-build/actions/runs/49193821921)
 
-Linux tests covered the RV rack, hotbar, saves, the intro, character creation and movement. Nelson’s morning conversation binding resolved. Full tutorial progression and device testing remain open. The lighting fallback removes unsupported beam geometry. The export has 63 other shader warnings.
+Linux tests verified moving hotbar selection, putting the trimmers away, the saved rack inventory, menu character loading, the town intro and character creation. The full tutorial transition and physical iPhone performance still need testing. Unity reported 63 shader warnings and no shader compilation errors.
+
+## Previous release (build 6)
+
+[Build 6 IPA](https://github.com/heyskylo/schedule-1-ios-build/releases/tag/ipa-49099272177-1) · [Build 6 export](https://github.com/heyskylo/schedule-1-ios-build/releases/tag/offline-v3)
 
 ## Previous release (build 5)
 
