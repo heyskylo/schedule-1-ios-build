@@ -1,12 +1,16 @@
-# Schedule I for iOS — build 7
+# Schedule I for iOS — v0.4.7.5 (build 8)
 
-[Download the unsigned IPA](https://github.com/heyskylo/schedule-1-ios-build/releases/download/ipa-49193821921-1/Schedule-Offline-unsigned.ipa) · [SHA-256](ci/ipa.sha256) · [Xcode export](https://github.com/heyskylo/schedule-1-ios-build/releases/tag/offline-v4)
+[Download the unsigned IPA](https://github.com/heyskylo/schedule-1-ios-build/releases/download/ipa-49462459429-1/Schedule-Offline-unsigned.ipa) · [SHA-256](ci/ipa.sha256) · [Xcode export](https://github.com/heyskylo/schedule-1-ios-build/releases/tag/offline-v5)
 
-Requires an ARM64 iPhone running iOS 16 or later and Apple signing. The IPA is 1,720,298,077 bytes. All 102 Unity data files matched the verified export.
+Requires an ARM64 iPhone running iOS 16 or later and Apple signing. The IPA is 1,721,976,053 bytes. All 102 Unity data files matched the verified export.
 
-[Controls, changes and test coverage](DEVICE_TESTS.md) · [Mac build](https://github.com/heyskylo/schedule-1-ios-build/actions/runs/49193821921)
+[Controls, changes and test coverage](DEVICE_TESTS.md) · [Mac build](https://github.com/heyskylo/schedule-1-ios-build/actions/runs/49462459429)
 
-Linux tests verified moving hotbar selection, putting the trimmers away, the saved rack inventory, menu character loading, the town intro and character creation. The full tutorial transition and physical iPhone performance still need testing. Unity reported 63 shader warnings and no shader compilation errors.
+Linux preview verified the menu avatar, update logic, rack transfer, moving hotbar selection and save persistence. Physical controller feedback, thermal scaling and a full tutorial-to-town playthrough still need device checks.
+
+## Previous release (build 7)
+
+[Build 7 IPA](https://github.com/heyskylo/schedule-1-ios-build/releases/tag/ipa-49193821921-1) · [Build 7 export](https://github.com/heyskylo/schedule-1-ios-build/releases/tag/offline-v4)
 
 ## Previous release (build 6)
 
