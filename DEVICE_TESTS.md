@@ -1,4 +1,4 @@
-# iPhone v0.4.7.5, build 8
+# iPhone v0.4.7.6, build 9
 
 ## Playing in landscape
 
@@ -8,7 +8,7 @@ The screen fit choices are full screen, safe area, 16:9 and 18:9. The camera vie
 
 Pressed controls highlight green. Swipe open space to turn. Push the stick fully to sprint. Tap a hotbar slot to send its number key, including while moving. Tap an equipped slot again to put the item away. The hand appears over a valid interaction. The primary action uses the equipped item. Empty your hands to punch. The backpack opens the character inventory. Tap Drop twice within two seconds to discard the equipped stack. Discarded items cannot be picked back up. The eye toggles the external character camera. Change it to Hold in device settings for a momentary view. Jump and crouch have separate buttons. In a vehicle use the pedal ends for forward and reverse.
 
-Use the pause bars at the top right. Tap X to leave settings or a handover. Use a finger directly on inventories and task screens. While dragging a stack, use a second finger on the minus or plus button to adjust the amount before dropping it. When pouring, drag with one finger and use the tilt buttons with another. Use Fill at a tap.
+Use the pause bars at the top right. Tap the nearby X for Escape. It sits to the left of Pause on foot and below it while driving. Tap X to leave settings or a handover. Use a finger directly on inventories and task screens. While dragging a stack, use a second finger on the minus or plus button to adjust the amount before dropping it. When pouring, drag with one finger and use the tilt buttons with another. Use Fill at a tap.
 
 Pause and tap Edit to move buttons, resize them or adjust opacity. Choose On foot or Driving to edit each layout. Done saves the layout. Reset restores the defaults. Build 8 starts a separate layout for the new controls. The previous saved layout remains stored.
 
@@ -37,6 +37,13 @@ To exercise a real item transfer, run `PRIVATE_TUTORIAL=1 PRIVATE_RACK=1 bash ru
 Run `python3 check-tutorial-save.py "$firstRun" "$rackRun" --rack` to compare inventory, position, rotation and quest identity across the two saves.
 
 The agent-only step assumes the existing effects setup and DeviceAgent script metadata. The iOS export script uses ImageMagick to install the supplied S1 Logo Whiteout artwork in the exported asset catalog. The Xcode build needs this post-export step.
+
+## Build 9 changes
+
+- The touchscreen X sends Escape independently of the crouch and pause bindings. The Linux rack probe used X to close storage before selecting the hotbar and saving.
+- The menu restores the character body separately from the root and retries loading the preview when necessary.
+- Haptics respond to engine speed, throttle, braking, launch, impacts, sprinting, jump and landing. Use the Haptics and Adaptive triggers settings independently.
+- The new menu rendering and haptic effects still need an iPhone check.
 
 ## Build 8 verification
 
