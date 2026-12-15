@@ -1,12 +1,16 @@
-# Schedule I for iOS — v0.4.7.6 (build 9)
+# Schedule I for iOS — v0.4.7.7 (build 10)
 
-[Download the unsigned IPA](https://github.com/heyskylo/schedule-1-ios-build/releases/download/ipa-49502951940-1/Schedule-Offline-unsigned.ipa) · [SHA-256](ci/ipa.sha256) · [Xcode export](https://github.com/heyskylo/schedule-1-ios-build/releases/tag/offline-v6)
+[Download the unsigned IPA](https://github.com/heyskylo/schedule-1-ios-build/releases/download/ipa-49558495495-1/Schedule-Offline-unsigned.ipa) · [SHA-256](ci/ipa.sha256) · [Xcode export](https://github.com/heyskylo/schedule-1-ios-build/releases/tag/offline-v7)
 
 Requires an ARM64 iPhone running iOS 16 or later and Apple signing.
 
-The X beside Pause sends Escape. This build also retries menu avatar setup and adds engine, braking, sprint and jump feedback. Menu visibility and vibration intensity still need an iPhone check.
+Build 10 updates menu character rendering, darkens the changelog and delays the overlay until the RV appears. Quick taps use one cursor. To pour, hold the item with one finger and use the tilt buttons with a second finger. The latest changes still need an iPhone playtest.
 
-[Controls, changes and test coverage](DEVICE_TESTS.md) · [Mac build](https://github.com/heyskylo/schedule-1-ios-build/actions/runs/49502951940)
+[Controls, changes and test coverage](DEVICE_TESTS.md) · [Mac build](https://github.com/heyskylo/schedule-1-ios-build/actions/runs/49558495495)
+
+## Previous release (build 9)
+
+[Build 9 IPA](https://github.com/heyskylo/schedule-1-ios-build/releases/tag/ipa-49502951940-1) · [Build 9 export](https://github.com/heyskylo/schedule-1-ios-build/releases/tag/offline-v6)
 
 ## Previous release (build 8)
 
