@@ -1,12 +1,16 @@
-# Schedule I for iOS — v0.4.7.5 (build 8)
+# Schedule I for iOS — v0.4.7.6 (build 9)
 
-[Download the unsigned IPA](https://github.com/heyskylo/schedule-1-ios-build/releases/download/ipa-49462459429-1/Schedule-Offline-unsigned.ipa) · [SHA-256](ci/ipa.sha256) · [Xcode export](https://github.com/heyskylo/schedule-1-ios-build/releases/tag/offline-v5)
+[Download the unsigned IPA](https://github.com/heyskylo/schedule-1-ios-build/releases/download/ipa-49502951940-1/Schedule-Offline-unsigned.ipa) · [SHA-256](ci/ipa.sha256) · [Xcode export](https://github.com/heyskylo/schedule-1-ios-build/releases/tag/offline-v6)
 
-Requires an ARM64 iPhone running iOS 16 or later and Apple signing. The IPA is 1,721,976,053 bytes. All 102 Unity data files matched the verified export.
+Requires an ARM64 iPhone running iOS 16 or later and Apple signing.
 
-[Controls, changes and test coverage](DEVICE_TESTS.md) · [Mac build](https://github.com/heyskylo/schedule-1-ios-build/actions/runs/49462459429)
+The X beside Pause sends Escape. This build also retries menu avatar setup and adds engine, braking, sprint and jump feedback. Menu visibility and vibration intensity still need an iPhone check.
 
-Linux preview verified the menu avatar, update logic, rack transfer, moving hotbar selection and save persistence. Physical controller feedback, thermal scaling and a full tutorial-to-town playthrough still need device checks.
+[Controls, changes and test coverage](DEVICE_TESTS.md) · [Mac build](https://github.com/heyskylo/schedule-1-ios-build/actions/runs/49502951940)
+
+## Previous release (build 8)
+
+[Build 8 IPA](https://github.com/heyskylo/schedule-1-ios-build/releases/tag/ipa-49462459429-1) · [Build 8 export](https://github.com/heyskylo/schedule-1-ios-build/releases/tag/offline-v5)
 
 ## Previous release (build 7)
 
