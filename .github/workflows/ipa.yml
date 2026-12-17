@@ -5,7 +5,7 @@ permissions:
   contents: write
 jobs:
   device:
-    if: github.repository == 'heyskylo/schedule-1-ios-build' && github.ref == 'refs/heads/main'
+    if: github.repository == 'heyskylo/schedule-1-ios-build' && github.ref == 'refs/heads/codex/ios-device-11'
     runs-on: macos-15
     timeout-minutes: 90
     env:
@@ -16,11 +16,18 @@ jobs:
         run: |
           set -euo pipefail
           xcodebuild -version
-          gh release download offline-v7 -p Schedule-Offline-Xcode.zip
-          gh api "repos/$GH_REPO/contents/Schedule-Offline-Xcode.zip.sha256?ref=$GITHUB_SHA" --jq .content | base64 -D > checksum
-          shasum -a 256 -c checksum
-          unzip -q Schedule-Offline-Xcode.zip
-          rm Schedule-Offline-Xcode.zip
+          gh api "repos/$GH_REPO/releases/485743016" > draft.json
+          jq -e '.draft == true' draft.json
+          for part in aa ab; do
+            asset=$(jq -er --arg name "export.$part" '.assets[] | select(.name==$name) | .id' draft.json)
+            gh api "repos/$GH_REPO/releases/assets/$asset" -H 'Accept: application/octet-stream' > "export.$part"
+          done
+          cat export.aa export.ab > export.zip
+          rm export.aa export.ab
+          echo "b8f00e08e265c049f8a02c1626b0d37228a7ba652e7e8597f9040b268b8e2c2b  export.zip" | shasum -a 256 -c -
+          unzip -q export.zip
+          rm export.zip
+          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' Xcode/Info.plist)" = 11
           df -h .
       - name: Compile and link for ARM64
         run: |
@@ -50,8 +57,9 @@ jobs:
           unzip -tq Schedule-Offline-unsigned.ipa
           shasum -a 256 Schedule-Offline-unsigned.ipa > Schedule-Offline-unsigned.ipa.sha256
           cat Schedule-Offline-unsigned.ipa.sha256
-          version=$(/usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" "$app/Info.plist")
-          [[ "$version" =~ ^[0-9]+(\.[0-9]+){3}$ ]]
-          printf '{"version":"%s"}\n' "$version" > version.json
-          gh release create "ipa-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" Schedule-Offline-unsigned.ipa* version.json \
-            --target "$GITHUB_SHA" --title "Unsigned device IPA $GITHUB_RUN_NUMBER" --notes "Requires Apple signing and provisioning before installation."
+          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$app/Info.plist")" = 11
+          gh api "repos/$GH_REPO/releases/485743016" --jq .draft | grep -qx true
+          for file in Schedule-Offline-unsigned.ipa Schedule-Offline-unsigned.ipa.sha256; do
+            curl -fsS -H "Authorization: Bearer $GH_TOKEN" -H 'Content-Type: application/octet-stream' \
+              --data-binary "@$file" "https://uploads.github.com/repos/$GH_REPO/releases/485743016/assets?name=$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-$file" | jq -e '.state=="uploaded"'
+          done
