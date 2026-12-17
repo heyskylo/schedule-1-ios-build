@@ -59,7 +59,8 @@ jobs:
           cat Schedule-Offline-unsigned.ipa.sha256
           test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$app/Info.plist")" = 11
           gh api "repos/$GH_REPO/releases/485743016" --jq .draft | grep -qx true
-          for file in Schedule-Offline-unsigned.ipa Schedule-Offline-unsigned.ipa.sha256; do
-            curl -fsS -H "Authorization: Bearer $GH_TOKEN" -H 'Content-Type: application/octet-stream' \
-              --data-binary "@$file" "https://uploads.github.com/repos/$GH_REPO/releases/485743016/assets?name=$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-$file" | jq -e '.state=="uploaded"'
+          split -b 256m Schedule-Offline-unsigned.ipa ipa.part.
+          for file in Schedule-Offline-unsigned.ipa.sha256 ipa.part.*; do
+            curl -fsS --retry 3 -X POST -H "Authorization: Bearer $GH_TOKEN" -H 'Content-Type: application/octet-stream' \
+              --upload-file "$file" "https://uploads.github.com/repos/$GH_REPO/releases/485743016/assets?name=$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-$file" | jq -e '.state=="uploaded"'
           done
